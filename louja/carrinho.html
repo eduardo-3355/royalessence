@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho - Royal Essence</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Imagens do carrinho ajustadas */
+    .cart-item img {
+      width: 120px;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    /* ÁREA DE CADASTRO */
+    #cadastro {
+      display: none;
+      background: #ffffff;
+      padding: 25px;
+      margin-top: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    #cadastro h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    #cadastro input {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    /* Área de pagamento */
+    #pagamento {
+      display: none;
+      text-align: center;
+      margin-top: 25px;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #pagamento h3 {
+      color: #4a4a4a;
+      font-size: 22px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .qr-container {
+      display: inline-block;
+      background: #8e44ff;
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    .qr-inner {
+      background: #000000;
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .qr-inner img {
+      width: 240px;
+      height: 240px;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background: #ffffff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid black;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+      transition: 0.25s;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>Royal Essence</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="perfumes.html">Perfumes</a></li>
+        <li><a href="sobre-nos.html">Sobre Nós</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="carrinho.html">Carrinho (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cart">
+    <h2>Seu Carrinho</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+      <p>Total: R$ <span id="total-price">0,00</span></p>
+      <button class="btn" onclick="abrirCadastro()">Finalizar Compra</button>
+
+      <!-- CADASTRO DO CLIENTE -->
+      <div id="cadastro">
+        <h3>Preencha seus dados</h3>
+
+        <input type="text" id="nome" placeholder="Nome completo">
+        <input type="text" id="endereco" placeholder="Endereço completo">
+        <input type="text" id="telefone" placeholder="Telefone / WhatsApp">
+
+        <button class="btn" onclick="confirmarCadastro()">Confirmar Dados</button>
+      </div>
+
+      <!-- ÁREA DE PAGAMENTO APÓS O CADASTRO -->
+      <div id="pagamento">
+        <h3>Escaneie o QR Code para pagar</h3>
+
+        <div class="qr-container">
+          <div class="qr-inner">
+            <img src="WhatsApp Image 2025-09-15 at 09.13.24.jpeg" alt="QR Code de Pagamento">
+          </div>
+        </div>
+
+        <p>Após o pagamento, clique no botão abaixo para confirmar.</p>
+        <button class="btn" onclick="confirmarPagamento()">Confirmar Pagamento</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Royal Essence. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    function abrirCadastro() {
+      document.getElementById("cadastro").style.display = "block";
+    }
+
+    function confirmarCadastro() {
+      let nome = document.getElementById("nome").value;
+      let endereco = document.getElementById("endereco").value;
+      let telefone = document.getElementById("telefone").value;
+
+      if (nome === "" || endereco === "" || telefone === "") {
+        alert("Por favor, preencha todos os campos!");
+        return;
+      }
+
+      // Oculta cadastro e mostra pagamento
+      document.getElementById("cadastro").style.display = "none";
+      document.getElementById("pagamento").style.display = "block";
+    }
+
+    function confirmarPagamento() {
+      alert('✅ Pagamento confirmado! Obrigado pela sua compra.');
+      localStorage.removeItem('cart');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
